@@ -70,12 +70,11 @@ const MOCK_PATIENTS: Patient[] = [
 ];
 
 export class FhirService {
-  
-  static fetchPatients(): Patient[] {
+  public fetchPatients = (): Patient[] => {
     return MOCK_PATIENTS;
   }
     
-  static fetchPatientById(patientId: string): Patient | null {
+  public fetchPatientById = (patientId: string): Patient | null => {
     return MOCK_PATIENTS.find(patient => patient.id === patientId) || null;
   }
 }
