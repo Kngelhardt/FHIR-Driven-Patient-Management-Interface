@@ -1,8 +1,22 @@
 .app-header {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
     align-items: center;
     padding: 15px 20px;
-    background-color: #34495e;
+    background-color: var(--primary);
     color: #ecf0f1;
+}
+
+.app-header a {
+    margin: 0 3rem;
+    font-size: 2rem;
+    background-color:  var(--secondary);
+    color: var(--text-white);
+    padding: 0.2rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+}
+
+.app-header a:hover {
+    background-color: var(--secondary-dark);
 }

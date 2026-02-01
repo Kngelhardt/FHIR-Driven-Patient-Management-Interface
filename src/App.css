@@ -7,19 +7,11 @@ body {
 :root {
   max-width: 1920px;
 
+  --text-white: #fff;
   --background: #f5f7fa;
-
   --primary: #34495e;
-  
-  /* Secondary */
-  --secondary: #2ecc71;
-  --secondary-dark: #27ae60;
-  --secondary-light: #58d68d;
-  
-  /* Supporting */
-  --accent: #e74c3c;
-  --warning: #f39c12;
-  --info: #9b59b6;
+  --secondary: #9249ae;
+  --secondary-dark: #7a3896;
 }
 
 a {
@@ -28,4 +20,5 @@ a {
 
 a:hover {
   color: var(--secondary-dark);
+  text-decoration: none;
 }
