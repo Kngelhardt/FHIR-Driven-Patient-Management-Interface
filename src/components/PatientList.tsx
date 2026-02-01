@@ -1,55 +1,36 @@
-import type { Patient } from '../types/patientType';
-import './PatientList.css';
-import { FhirService } from '../services/fhirService';
-import { useEffect, useState } from 'react';
+import { useEffect,  } from 'react';
 import { Link } from 'react-router-dom';
-
-const fhirService = new FhirService();
+import type { Patient } from '../types/patientType';
+import { usePatientContext } from '../contexts/PatientContex';
+import './PatientList.css';
 
 export const PatientList = () => {
-    const [patients, setPatients] = useState<Patient[]>([]);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [err, setErr] = useState<Error | null>(null);
+    const { fetchPatients, patients, loading, error } = usePatientContext();
 
     useEffect(() => {
-
-        const loadPatients = async() => {
-            try {
-                setLoading(true);
-                const response = await fhirService.fetchPatients();
-
-                if(response) {
-                    setPatients(response);
-                    return;
-                }
-                setPatients([]);
-            } catch (err) {
-                setErr(err as Error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        loadPatients();
-    }, []);
+        fetchPatients();
+    }, [fetchPatients]);
 
     if (loading) {
         return <div>Loading patients...</div>;
     }
 
-    if (err) {
-        return <div>Error loading patients. {err.message}</div>;
+    if (error) {
+        return <div>Error loading patients: {error}</div>;
     }
-    
+  
     return (
-        <ul className="patient-list">
-            {patients.map((patient: Patient) => (
-                <li key={patient.id} className="patient-list-item">
-                    {patient.name[0].given.join(' ')} {patient.name[0].family}
-                    <Link to={`/patients/${patient.id}`}>View Details</Link>
-                </li>
-            ))
-            }
-        </ul>
+        <>
+            <h2>Patient Overview</h2>
+            <ul className="patient-list">
+                {patients.map((patient: Patient) => (
+                    <li key={patient.id} className="patient-list-item">
+                        {patient.name[0].given.join(' ')} {patient.name[0].family}
+                        <Link to={`/patients/${patient.id}`}>View Details</Link>
+                    </li>
+                ))
+                }
+            </ul>
+        </>
     );
 };
