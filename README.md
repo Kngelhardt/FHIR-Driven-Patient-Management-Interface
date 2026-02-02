@@ -30,17 +30,17 @@ npm run dev
 ## Project Structure
 ```
 src/
-├── components/          # React components
-│   ├── PatientList.tsx     # Patient overview with search
+├── components/             # React components
+│   ├── PatientList.tsx     # Patient overview
 │   └── PatientDetail.tsx   # Individual patient details
-├── contexts/           # Context API implementation  
+├── contexts/               # Context API implementation  
 │   ├── PatientContext.tsx  # Context definition & hooks
 │   └── PatientProvider.tsx # Provider component
-├── services/           # Data layer
-│   └── fhirService.ts     # Mock FHIR service
-├── types/              # TypeScript definitions
-│   └── patientType.ts     # FHIR Patient interfaces
-└── App.tsx             # Main application
+├── services/               # Data layer
+│   └── fhirService.ts      # FHIR service
+├── types/                  # TypeScript definitions
+│   └── patientType.ts      # FHIR Patient interfaces
+└── App.tsx                 # Main application
 ```
 
 ## Development
