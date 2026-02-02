@@ -1,0 +1,14 @@
+ul.patient-list {
+    padding: unset;
+}
+
+ul.patient-list li {
+    display: flex;
+    justify-content: space-between;
+    width: 20rem;
+    margin-bottom: 1rem;
+}
+
+ul.patient-list li:hover {
+    font-weight: bold;
+}

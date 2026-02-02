@@ -25,7 +25,9 @@ export const PatientList = () => {
             <ul className="patient-list">
                 {patients.map((patient: Patient) => (
                     <li key={patient.id} className="patient-list-item">
-                        {patient.name[0].given.join(' ')} {patient.name[0].family}
+                        <div>
+                            {patient.name[0].given} {patient.name[0].family}
+                        </div>
                         <Link to={`/patients/${patient.id}`}>View Details</Link>
                     </li>
                 ))
