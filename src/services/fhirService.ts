@@ -96,13 +96,11 @@ export class FhirService {
         if (limit > this.MAX_PATIENT_FETCH) {
             limit = this.MAX_PATIENT_FETCH;
         }
-        
+
         const patients: Patient[] = [];
 
         try {
             const bundle: PatientsResponse = await this.FHIRCLIENT.fhirRequest("/Patient", { limit: limit });
-
-            console.log(bundle);
 
             if (bundle.resourceType === "Bundle" && bundle.entry) {
                 for (const entry of bundle.entry) {
