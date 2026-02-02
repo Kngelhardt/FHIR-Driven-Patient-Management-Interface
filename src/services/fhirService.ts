@@ -76,7 +76,7 @@ export class FhirService {
 
     constructor() {
         this.FHIRCLIENT = new FhirClient("https://cdr.fhirlab.net/fhir");
-        this.MAX_PATIENT_FETCH = 10;
+        this.MAX_PATIENT_FETCH = 50;
     }
 
     public getMockPatients = (): Patient[] => {
