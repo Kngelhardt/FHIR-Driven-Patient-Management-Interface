@@ -1,6 +1,10 @@
 .patient-detail dl {
-    width: 30rem;
+    width: 40rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px 16px;
+}
+
+.patient-detail dt {
+    font-weight: bold;
 }

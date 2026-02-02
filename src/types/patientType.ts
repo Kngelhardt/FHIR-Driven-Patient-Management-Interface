@@ -37,6 +37,7 @@ export type Patient = {
     gender: "male" | "female" | "other" | "unknown";
     birthDate: Date | string;
     address: Address[];
+    generalPractitioner?: Reference[];
 }
 
 export type HumanName = {
