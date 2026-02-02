@@ -19,7 +19,7 @@ export const PatientProvider = ({ children }: { children: React.ReactNode }) => 
         setError(null);
 
         try {
-            const data = await fhirService.fetchPatients();
+            const data = await fhirService.fetchPatients(1);
             setPatients(data);
             setHasFetched(true);
         } catch (err) {

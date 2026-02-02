@@ -1,4 +1,5 @@
-import type { Patient } from "../types/patientType";
+import FhirClient from "fhirclient/lib/FhirClient";;
+import type { Patient, PatientsResponse } from "../types/patientType";
 
 const MOCK_PATIENTS: Patient[] = [
   {
@@ -70,11 +71,62 @@ const MOCK_PATIENTS: Patient[] = [
 ];
 
 export class FhirService {
-  public fetchPatients = (): Patient[] => {
-    return MOCK_PATIENTS;
-  }
+    private FHIRCLIENT: FhirClient
+    private MAX_PATIENT_FETCH: number;
+
+    constructor() {
+        this.FHIRCLIENT = new FhirClient("https://cdr.fhirlab.net/fhir");
+        this.MAX_PATIENT_FETCH = 10;
+    }
+
+    public getMockPatients = (): Patient[] => {
+        return MOCK_PATIENTS;
+    }
     
-  public fetchPatientById = (patientId: string): Patient | null => {
-    return MOCK_PATIENTS.find(patient => patient.id === patientId) || null;
-  }
+    public getMockPatientById = (patientId: string): Patient | null => {
+        return MOCK_PATIENTS.find(patient => patient.id === patientId) || null;
+    }
+
+    /**
+     * fetchPatients - Fetches a list of patients from the FHIR server
+     * @param limit - Maximum number of patients to fetch
+     * @returns Array of Patient objects
+     */
+    public fetchPatients = async (limit: number): Promise<Patient[]> => {
+        if (limit > this.MAX_PATIENT_FETCH) {
+            limit = this.MAX_PATIENT_FETCH;
+        }
+        
+        const patients: Patient[] = [];
+
+        try {
+            const bundle: PatientsResponse = await this.FHIRCLIENT.fhirRequest("/Patient", { limit: limit });
+
+            console.log(bundle);
+
+            if (bundle.resourceType === "Bundle" && bundle.entry) {
+                for (const entry of bundle.entry) {
+                    if (entry.resource.resourceType === "Patient") {
+                        patients.push(entry.resource);
+                    }
+                }
+            }
+        } catch (error) {
+            console.error("Error fetching patients:", error);
+        }
+
+        return patients;
+    }
+
+    public fetchPatientById = async(patientId: string): Promise<Patient | null> => {
+        this.FHIRCLIENT.fhirRequest(`/Patient/${patientId}`)
+            .then((patient: Patient) => {
+                return patient;
+            })
+            .catch((error) => {
+                console.error(`Error fetching patient with ID ${patientId}:`, error);
+                return null;
+            });
+        return null;
+    }
 }
